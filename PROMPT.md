@@ -1,5 +1,10 @@
 # Prompt: add Sign in with Space to an app
 
+Raw text, nothing else, to copy from GitHub's Raw view / Teks mentah untuk disalin dari tampilan Raw GitHub:
+
+- English: [`prompts/prompt.en.txt`](prompts/prompt.en.txt) ([raw](https://raw.githubusercontent.com/CMMhero/space-login-starters/main/prompts/prompt.en.txt))
+- Bahasa Indonesia: [`prompts/prompt.id.txt`](prompts/prompt.id.txt) ([raw](https://raw.githubusercontent.com/CMMhero/space-login-starters/main/prompts/prompt.id.txt))
+
 
 Paste one of these prompts into an agent session (Claude Code, Codex, ...) inside your app's repo, on any machine. It only needs this public repo. You still register the app and create the client secret yourself in Space God Mode: see [`docs/REGISTER-APP.md`](docs/REGISTER-APP.md).
 

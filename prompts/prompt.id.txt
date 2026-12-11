@@ -1,0 +1,30 @@
+Tambahkan "Sign in with Space" (OIDC) ke aplikasi ini. Acuannya adalah repo starter publik.
+
+1. Clone https://github.com/CMMhero/space-login-starters ke folder sementara di luar repo ini. Baca berurutan:
+   AGENTS.md, docs/CONTRACT.md, docs/PROTOCOL.md, docs/REGISTER-APP.md, dan contoh yang
+   paling dekat dengan stack ini: contoh yang paling dekat dengan stack ini di examples/ (python-react, node-react,
+   nextjs, laravel, atau php).
+2. Baca dulu kode auth, session, config, routing, dan test milik aplikasi ini sebelum
+   merancang. Ikuti framework, struktur folder, gaya error, dan logging yang ada.
+3. Port contoh ke aplikasi ini. Sesuaikan, jangan tempel mentah. Pertahankan kontrak di
+   docs/CONTRACT.md (route, JSON, kode login_error) dan semua aturan keamanan di AGENTS.md.
+4. Rahasia. Orang (saya) yang membuat client di God Mode Space dan client secret secara
+   manual (docs/REGISTER-APP.md). Jangan minta saya menempel secret ke chat, jangan
+   mengarang, jangan di-commit. Baca SPACE_OIDC_ISSUER, SPACE_CLIENT_ID, SPACE_CLIENT_SECRET,
+   SESSION_SECRET, dan APP_BASE_URL hanya dari environment variable, tanpa nilai bawaan, dan
+   tambahkan ke contoh env dengan nilai kosong. URL issuer didapat dari admin Space
+   (berakhiran /auth/oidc); kalau belum saya beri, biarkan kosong.
+5. Kembangkan dan uji dengan mock-space/server.mjs dari repo starter (Node 20+). Salin ke
+   setup test aplikasi ini. Jangan memanggil Space asli.
+6. User yang sudah ada: petakan ke akun Space lewat email satu kali, lalu simpan dan pakai
+   `sub` sebagai kunci. Jelaskan cara migrasinya. Login darurat, kalau ada, taruh di balik
+   env flag eksplisit.
+7. Lindungi semua route yang butuh session, batasi route admin berdasarkan role, dan cap
+   entri audit atau riwayat dengan {id: sub, name, email}.
+8. Buktikan dengan mock dan tempel hasilnya: redirect login (PKCE, state, nonce), callback,
+   /me, admin vs member, role tak dikenal jatuh ke role terendah, callback yang diputar ulang
+   ditolak, state yang diubah ditolak, logout lalu signed_out.
+9. Perbarui README dan PRD. Kerjakan di branch, jangan di main.
+10. Akhiri dengan daftar serah terima untuk saya: redirect URI dan post-logout URI yang harus
+    didaftarkan, role yang dipakai aplikasi, env var yang harus saya isi (nama saja), cara
+    menjalankan pengecekan, dan apa pun yang berbeda dari kontrak beserta alasannya.

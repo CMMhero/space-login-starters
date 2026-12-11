@@ -1,0 +1,29 @@
+Add "Sign in with Space" (OIDC) to this app. The reference is the public starters repo.
+
+1. Clone https://github.com/CMMhero/space-login-starters into a scratch directory outside this repo. Read, in order:
+   AGENTS.md, docs/CONTRACT.md, docs/PROTOCOL.md, docs/REGISTER-APP.md, and
+   the closest example to this stack: the example closest to this stack under examples/ (python-react, node-react,
+   nextjs, laravel or php).
+2. Read this app's own auth, session, config, routing and test code before designing.
+   Keep its framework, folder layout, error style and logging.
+3. Port the example into this app. Adapt it, don't paste it. Keep the contract in
+   docs/CONTRACT.md (routes, JSON, login_error codes) and every security rule in AGENTS.md.
+4. Secrets. A person (me) creates the client in Space God Mode and the client secret by hand
+   (docs/REGISTER-APP.md). Never ask me to paste the secret into chat, never invent one,
+   never commit one. Read SPACE_OIDC_ISSUER, SPACE_CLIENT_ID, SPACE_CLIENT_SECRET,
+   SESSION_SECRET and APP_BASE_URL from environment variables only, with no defaults, and add
+   them to the env example with empty values. The issuer URL comes from the Space admin
+   (it ends in /auth/oidc); if I haven't given it, leave it empty.
+5. Develop and test against mock-space/server.mjs from the starters repo (Node 20+). Copy it
+   into this app's test setup. Do not call a real Space.
+6. Existing users: map them to Space accounts by email once, then store and key on `sub`.
+   Tell me how you migrated. Keep any emergency login behind an explicit env flag.
+7. Protect every route that needs a session, gate admin routes by role, and stamp audit or
+   history entries with {id: sub, name, email}.
+8. Prove it against the mock and paste the output: login redirect (PKCE, state, nonce),
+   callback, /me, admin vs member, an unknown role falls to the lowest, replayed callback
+   refused, tampered state refused, logout then signed_out.
+9. Update README and PRD. Work on a branch, never on main.
+10. Finish with a handoff list for me: the redirect URI and post-logout URI to register, the
+    roles this app uses, the env vars I must fill in (names only), how to run the checks, and
+    anything you changed from the contract and why.

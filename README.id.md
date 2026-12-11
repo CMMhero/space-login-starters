@@ -24,7 +24,7 @@ README tiap contoh berisi perintah lengkap dan nilai env untuk mock (client `dem
 
 ## Pasang ke app yang sudah ada dengan satu prompt
 
-[`PROMPT.md`](PROMPT.md) berisi prompt, dalam bahasa Inggris dan Bahasa Indonesia, yang tinggal kamu paste ke sesi agent di dalam repo app, di mesin mana pun. Prompt yang sama ada di bagian bawah README tiap contoh. Isinya menyuruh agent meng-clone repo ini, membaca [`AGENTS.md`](AGENTS.md) dan [kontrak](docs/CONTRACT.id.md), memindahkan contoh yang paling mirip ke struktur app itu sendiri, mengetes terhadap mock, lalu memberimu checklist. Mendaftarkan app dan membuat client secret dilakukan manual di Space God Mode: [`docs/REGISTER-APP.md`](docs/REGISTER-APP.md).
+[`PROMPT.md`](PROMPT.md) berisi prompt, dalam bahasa Inggris dan Bahasa Indonesia, yang tinggal kamu paste ke sesi agent di dalam repo app, di mesin mana pun. Prompt yang sama ada di bagian bawah README tiap contoh. Isinya menyuruh agent meng-clone repo ini, membaca [`AGENTS.md`](AGENTS.md) dan [kontrak](docs/CONTRACT.id.md), memindahkan contoh yang paling mirip ke struktur app itu sendiri, mengetes terhadap mock, lalu memberimu checklist. Mendaftarkan app dan membuat client secret dilakukan manual di Space God Mode: [`docs/REGISTER-APP.md`](docs/REGISTER-APP.md). Salin hanya promptnya: [English](https://raw.githubusercontent.com/CMMhero/space-login-starters/main/prompts/prompt.en.txt), [Bahasa Indonesia](https://raw.githubusercontent.com/CMMhero/space-login-starters/main/prompts/prompt.id.txt).
 
 ## Dokumentasi
 
