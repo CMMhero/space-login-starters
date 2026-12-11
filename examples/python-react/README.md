@@ -1,5 +1,7 @@
 # python-react
 
+**English** | [Bahasa Indonesia](README.id.md)
+
 FastAPI backend (`api/`) and a React + TypeScript front end (`web/`). Implements [`docs/CONTRACT.md`](../../docs/CONTRACT.md).
 
 ## Run against the mock provider

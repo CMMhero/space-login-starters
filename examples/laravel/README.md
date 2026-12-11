@@ -1,5 +1,7 @@
 # Laravel example: Sign in with Space
 
+**English** | [Bahasa Indonesia](README.id.md)
+
 Laravel 13 app that signs people in through a Space (OIDC) provider: authorization code + PKCE, confidential client. It implements the HTTP surface in [`docs/CONTRACT.md`](../../docs/CONTRACT.md), so the shared React front end works against it too. The one difference: the session is Laravel's own (file driver), not the stateless signed cookie.
 
 No database, no Node (except for the mock provider and the tests), no build step. Requires PHP 8.3+ with the usual Laravel extensions (`curl`, `openssl`, `mbstring`, `dom`, `xml`, `tokenizer`) and Composer.
@@ -90,12 +92,12 @@ Route::middleware('space.role:admin')->post('/api/users', ...); // admin only
 
 ## Decisions worth knowing
 
-- **Routes live in `web.php`, with no CSRF exemptions.** The contract wants `/api/auth/*` URLs, but Laravel's `api` group has no session, so they sit in the `web` group under a `/api` prefix. The only state-changing route, `POST /api/auth/logout`, keeps Laravel's CSRF check. The page puts the token in a `<meta name="csrf-token">` tag and sends it as `X-CSRF-TOKEN` from `fetch`; the Sign out button is a normal form with `@csrf`. The GET routes are not CSRF-checked by Laravel, and the callback is protected by the OIDC `state`.
-- **Logout answers JSON** (`{"ok":true}`) as the contract says. Only a browser form post (an `Accept` header naming `text/html`) gets a `303` to `/signed-out`.
-- **Session.** Laravel's session, id regenerated at login. The user and a one-hour expiry live in it; after an hour the browser goes through Space again. `SESSION_LIFETIME=60` (idle timeout) matches.
-- **Pending login** (`state`, `nonce`, PKCE verifier, `next`) is stored in the session, used once, valid for 10 minutes. A failed attempt burns it too.
-- **`space_signed_out`** is the only cookie left unencrypted (HttpOnly, SameSite=Lax, Path `/`, no expiry).
-- **Roles.** `config/space.php` maps provider role keys to app roles; unknown keys become `member`. `space.role:x` accepts anyone at or above `x` in `role_order`.
+- Routes live in `web.php`, with no CSRF exemptions. The contract wants `/api/auth/*` URLs, but Laravel's `api` group has no session, so they sit in the `web` group under a `/api` prefix. The only state-changing route, `POST /api/auth/logout`, keeps Laravel's CSRF check. The page puts the token in a `<meta name="csrf-token">` tag and sends it as `X-CSRF-TOKEN` from `fetch`; the Sign out button is a normal form with `@csrf`. The GET routes are not CSRF-checked by Laravel, and the callback is protected by the OIDC `state`.
+- Logout answers JSON (`{"ok":true}`) as the contract says. Only a browser form post (an `Accept` header naming `text/html`) gets a `303` to `/signed-out`.
+- Session. Laravel's session, id regenerated at login. The user and a one-hour expiry live in it; after an hour the browser goes through Space again. `SESSION_LIFETIME=60` (idle timeout) matches.
+- Pending login (`state`, `nonce`, PKCE verifier, `next`) is stored in the session, used once, valid for 10 minutes. A failed attempt burns it too.
+- `space_signed_out` is the only cookie left unencrypted (HttpOnly, SameSite=Lax, Path `/`, no expiry).
+- Roles. `config/space.php` maps provider role keys to app roles; unknown keys become `member`. `space.role:x` accepts anyone at or above `x` in `role_order`.
 - A callback with neither `code` nor `error` is reported as `upstream`; a provider that cannot be reached at login is `upstream` too.
 
 ## Add this to your own app / Tambahkan ke aplikasi Anda

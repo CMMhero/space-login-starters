@@ -1,5 +1,7 @@
 # node-react
 
+**English** | [Bahasa Indonesia](README.id.md)
+
 Hono (TypeScript) backend (`server/`) and a React + TypeScript front end (`web/`). Implements [`docs/CONTRACT.md`](../../docs/CONTRACT.md). The front end is the same as in `python-react`.
 
 ## Run against the mock provider

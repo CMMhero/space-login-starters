@@ -1,5 +1,7 @@
 # Space OIDC: what the provider gives you
 
+**English** | [Bahasa Indonesia](PROTOCOL.id.md)
+
 Space is an OpenID Connect provider (a Plane fork with an OIDC module). Replace the host with your own.
 
 - Issuer: `https://space.example.com/auth/oidc`. Discovery: `<issuer>/.well-known/openid-configuration`. Read endpoints from it.
@@ -20,7 +22,7 @@ Space is an OpenID Connect provider (a Plane fork with an OIDC module). Replace 
 
 ## Roles and revocation
 
-Access is decided in Space: deactivated account or app turned off means no access (no code is issued); otherwise a per-app override, else the app's default role. Role changes delete live tokens, so refresh and `/userinfo` fail at once. An app whose session outlasts an hour should refresh or call `/userinfo` hourly and drop the session on failure. These examples simply expire the session at one hour and send the browser back through Space.
+Access is decided in Space: deactivated account or app turned off means no access (no code is issued); otherwise a per-app override, else the app's default role. Role changes delete live tokens, so refresh and `/userinfo` fail at once. An app whose session outlasts an hour should refresh or call `/userinfo` hourly and drop the session on failure. The examples skip refresh: the session expires after one hour and the browser goes back through Space.
 
 ## Logout
 

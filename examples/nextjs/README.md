@@ -1,8 +1,10 @@
 # Sign in with Space: Next.js
 
+**English** | [Bahasa Indonesia](README.id.md)
+
 Next.js (App Router, TypeScript strict) example of the [auth contract](../../docs/CONTRACT.md). It uses the stateless signed-cookie session, so the route handlers, JSON shapes and `login_error` codes match the Python and Node examples. Background on the provider is in [PROTOCOL.md](../../docs/PROTOCOL.md).
 
-Dev port: **8050**.
+Dev port: 8050.
 
 ## Run it against the mock provider
 
@@ -64,10 +66,10 @@ tests/                   vitest + mock provider
 
 ## Decisions where the contract is silent
 
-- **`proxy.ts`, not `middleware.ts`.** Next 16 renamed the file. On Next 15 or older, rename it to `middleware.ts` and the export to `middleware`.
-- **Two checks, two jobs.** `proxy.ts` only checks that the session cookie is present, correctly signed and unexpired (Web Crypto), then redirects page requests to `/api/auth/login?next=...`. It never asks the provider and never decides roles. Route handlers (`requireRole`) and server components (`getSession`) do the real authorization.
-- **`space_signed_out` set:** anonymous page requests go to `/signed-out` instead of login. `/signed-out` and `/?login_error=...` render without a session, so the button page cannot loop.
-- **Relative redirects.** Handlers answer `302` with a relative `Location` (`/?login_error=expired`). `NextResponse.redirect` needs an absolute URL and would use the internal origin behind a proxy.
+- `proxy.ts`, not `middleware.ts`. Next 16 renamed the file. On Next 15 or older, rename it to `middleware.ts` and the export to `middleware`.
+- Two checks, two jobs. `proxy.ts` only checks that the session cookie is present, correctly signed and unexpired (Web Crypto), then redirects page requests to `/api/auth/login?next=...`. It never asks the provider and never decides roles. Route handlers (`requireRole`) and server components (`getSession`) do the real authorization.
+- `space_signed_out` set: anonymous page requests go to `/signed-out` instead of login. `/signed-out` and `/?login_error=...` render without a session, so the button page cannot loop.
+- Relative redirects. Handlers answer `302` with a relative `Location` (`/?login_error=expired`). `NextResponse.redirect` needs an absolute URL and would use the internal origin behind a proxy.
 - Cookie `exp` is epoch seconds; the MAC is hex, as in the contract.
 - `/api/hello` and `/api/admin/stats` answer `503 {"error":"not_configured"}` when auth is not configured.
 - No refresh: the session lasts one hour, then the browser goes through the provider again, which re-reads the role.

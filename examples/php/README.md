@@ -1,5 +1,7 @@
 # space-login-php
 
+**English** | [Bahasa Indonesia](README.id.md)
+
 A small PHP app that signs people in with their Space account (the OpenID Connect provider). No framework, no Composer packages. It needs PHP 8.1+ with `curl` and `openssl`.
 
 ## How it works

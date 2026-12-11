@@ -1,5 +1,7 @@
 # The auth contract
 
+**English** | [Bahasa Indonesia](CONTRACT.id.md)
+
 Every backend example (`python-react`, `node-react`, `nextjs`, `laravel`) implements this HTTP surface (routes, JSON shapes, `login_error` codes, cookie names where stated), so one React front end works with all of them. The cookie format under "Session" is mandatory for the stateless examples (`python-react`, `node-react`); `nextjs` and `laravel` may use their framework's native session as long as the routes and JSON are the same. The plain `php` example is standalone and uses its own routes.
 
 ## Environment
