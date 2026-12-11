@@ -22,12 +22,13 @@ Each example's README has the exact commands and the env values for the mock (cl
 
 ## Add it to an existing app with one prompt
 
-[`PROMPT.md`](PROMPT.md) is a prompt you paste into an agent session inside the app's repo. It tells the agent to clone this repo, read [`AGENTS.md`](AGENTS.md) and the [contract](docs/CONTRACT.md), port the closest example into the app's own structure, test against the mock, and report the redirect URI to register.
+[`PROMPT.md`](PROMPT.md) holds a prompt, in English and Bahasa Indonesia, that you paste into an agent session inside the app's repo, on any machine. The same prompt is at the bottom of each example README. It tells the agent to clone this repo, read [`AGENTS.md`](AGENTS.md) and the [contract](docs/CONTRACT.md), port the closest example into the app's own structure, test against the mock, and hand you a checklist. You register the app and create the client secret by hand in Space God Mode: [`docs/REGISTER-APP.md`](docs/REGISTER-APP.md).
 
 ## Docs
 
 - [`docs/PROTOCOL.md`](docs/PROTOCOL.md): what the provider sends and the rules that follow (sub as key, role fallback, one-hour window, app-only logout).
 - [`docs/CONTRACT.md`](docs/CONTRACT.md): the HTTP surface every example implements.
+- [`docs/REGISTER-APP.md`](docs/REGISTER-APP.md): registering the app and creating the client secret in Space God Mode (English and Bahasa Indonesia).
 
 ## What every example does
 
